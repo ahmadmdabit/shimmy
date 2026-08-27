@@ -28,7 +28,7 @@ log_result() {
 
 echo "🧪 Phase 1: PPT Contract Tests (Critical)"
 echo "=========================================="
-if timeout 120s cargo test ppt_contracts --features huggingface -- --nocapture > ppt-output.log 2>&1; then
+if timeout 120s cargo test ppt_contracts --features airframe -- --nocapture > ppt-output.log 2>&1; then
     CONTRACT_TESTS=$(grep -c "Contract test.*passed" ppt-output.log || echo "0")
     log_result "PPT Contract Tests" "PASS" "$CONTRACT_TESTS contract tests passed"
     echo "✅ PPT Contract Tests: $CONTRACT_TESTS tests passed"
@@ -41,7 +41,7 @@ echo ""
 
 echo "🧪 Phase 2: Property Tests"
 echo "=========================="
-if timeout 60s cargo test property_tests --features huggingface -- --nocapture > property-output.log 2>&1; then
+if timeout 60s cargo test property_tests --features fast -- --nocapture > property-output.log 2>&1; then
     PROPERTY_TESTS=$(grep -c "Property test.*passed" property-output.log || echo "0")
     log_result "Property Tests" "PASS" "$PROPERTY_TESTS property tests passed"
     echo "✅ Property Tests: $PROPERTY_TESTS tests passed"
@@ -53,7 +53,7 @@ echo ""
 
 echo "🧪 Phase 3: Unit Tests"
 echo "======================"
-if timeout 180s cargo test --lib --features huggingface > unit-output.log 2>&1; then
+if timeout 180s cargo test --lib --features fast > unit-output.log 2>&1; then
     UNIT_TESTS=$(grep -c "test result: ok" unit-output.log || echo "0")
     log_result "Unit Tests" "PASS" "Library tests passed"
     echo "✅ Unit Tests: Library tests passed"
@@ -66,7 +66,7 @@ echo ""
 echo "📊 Phase 4: Code Coverage Analysis"
 echo "=================================="
 echo "🔄 Generating coverage report (this may take a few minutes)..."
-if timeout 300s cargo tarpaulin --features huggingface --out xml --output-dir coverage > coverage-output.log 2>&1; then
+if timeout 300s cargo tarpaulin --features fast --out xml --output-dir coverage > coverage-output.log 2>&1; then
     if [ -f "coverage/cobertura.xml" ]; then
         COVERAGE_PERCENT=$(grep -o 'line-rate="[^"]*"' coverage/cobertura.xml | head -1 | grep -o '[0-9.]*' || echo "0")
         COVERAGE_FORMATTED=$(echo "$COVERAGE_PERCENT * 100" | bc -l 2>/dev/null | xargs printf "%.1f" 2>/dev/null || echo "0.0")
@@ -129,7 +129,7 @@ else
 fi
 
 echo "🔍 Running clippy lints..."
-if cargo clippy --features huggingface -- -D warnings > clippy-output.log 2>&1; then
+if cargo clippy --all-features -- -D warnings > clippy-output.log 2>&1; then
     log_result "Clippy Lints" "PASS" "No lint warnings"
     echo "✅ Clippy Lints: No warnings"
 else

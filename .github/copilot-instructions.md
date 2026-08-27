@@ -18,11 +18,10 @@ airframe = { version = "0.1" }  ← PUBLIC crates.io dependency — no local pat
 ## Feature Flags
 
 ```toml
-default = ["airframe", "huggingface"]  # Full GPU build
-airframe = ["dep:airframe"]            # Airframe native GPU engine (crates.io: airframe = "0.1")
-gpu = ["airframe", "huggingface"]      # GPU-optimized build via Airframe
-full = ["airframe", "huggingface", "mlx"]
-fast / coverage = ["huggingface"]      # CI-safe, no GPU hardware required
+default = ["airframe"]          # Full GPU build
+airframe = ["dep:airframe"]     # Airframe native GPU engine (crates.io: airframe = "0.1")
+fast = []                        # CI-safe, no GPU hardware required
+coverage = []                     # Coverage instrumentation
 # Deprecated stubs (llama.cpp removed in v2.0):
 llama = []  llama-cuda = []  llama-vulkan = []  llama-opencl = []
 ```

@@ -151,10 +151,10 @@ fn test_model_loading_contracts() {
 ```yaml
 # Automated PPT validation in GitHub Actions
 - name: 🧪 Run PPT Contract Tests
-  run: cargo test ppt_contracts --features "huggingface" -- --nocapture
+  run: cargo test ppt_contracts --features "airframe" -- --nocapture
 
 - name: 📋 Run Property Tests
-  run: cargo test property_tests --features "huggingface" -- --nocapture
+  run: cargo test property_tests --features "airframe" -- --nocapture
 ```
 
 ---

@@ -18,8 +18,8 @@ WORKDIR /build
 # Copy source code
 COPY . .
 
-# Build Shimmy with all features
-RUN cargo build --release --features "huggingface,llama,mlx"
+# Build Shimmy with Airframe GPU engine
+RUN cargo build --release --features "airframe"
 
 # Runtime stage - minimal Alpine image
 FROM alpine:3.19

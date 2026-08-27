@@ -15,14 +15,14 @@ When cross-compiling for ARM64 Linux fails in CI/CD due to C++ dependencies (rin
 docker run --rm --platform linux/arm64 \
   -v "C:\Users\micha\repos\shimmy:/workspace" \
   rust:1.89 \
-  bash -c "cd /workspace && cargo build --release --target aarch64-unknown-linux-gnu --no-default-features --features huggingface"
+  bash -c "cd /workspace && cargo build --release --target aarch64-unknown-linux-gnu --no-default-features --features fast"
 ```
 
 ### Key Notes
 
 - **Path Format**: Use Windows-style paths with quotes for Docker volume mounts
 - **Platform**: `--platform linux/arm64` enables QEMU emulation for ARM64
-- **Features**: Use `--no-default-features --features huggingface` to avoid C++ cross-compilation issues
+- **Features**: Use `--no-default-features --features fast` to avoid C++ cross-compilation issues
 - **Performance**: Slower than native builds due to QEMU emulation, but reliable compilation
 - **Output**: Binary will be in `target/aarch64-unknown-linux-gnu/release/shimmy`
 

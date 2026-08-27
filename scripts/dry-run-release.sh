@@ -71,8 +71,8 @@ run_gate() {
 
 # GATE 1: Core Build Validation
 gate_1() {
-    echo "Building with huggingface features..."
-    cargo build --release --no-default-features --features huggingface
+    echo "Building with CPU-only features..."
+        cargo build --release --no-default-features --features fast
 }
 
 # GATE 2: CUDA Build Validation (with fallback)
@@ -134,9 +134,9 @@ gate_3() {
 gate_4() {
     echo "Checking binary size (20MB limit)..."
     
-    # Rebuild huggingface binary for size check (Gate 2 CUDA build is 26MB, huggingface is 2.6MB)
-    echo "Building huggingface binary for size validation..."
-    cargo build --release --no-default-features --features huggingface --quiet
+    # Rebuild fast binary for size check (CPU-only build)
+    echo "Building fast binary for size validation..."
+    cargo build --release --no-default-features --features fast --quiet
     
     # Check size (handle both Unix and Windows)
     if [ -f "target/release/shimmy.exe" ]; then
@@ -182,7 +182,7 @@ gate_6() {
         echo "🔄 Building documentation without CUDA features..."
         
         # Build docs without CUDA features to avoid build failures
-        cargo doc --no-deps --features "huggingface,llama,mlx"
+        cargo doc --no-deps --features airframe
         echo "✅ Documentation built successfully (CUDA features excluded)"
         echo "📝 Note: CUDA documentation skipped - this is expected without CUDA Toolkit"
     fi

@@ -29,7 +29,7 @@
 shimmy_config:
   bind: "127.0.0.1:11435"  # Or auto-allocated port
   model_dirs: "path/to/your/models"
-  features: ["huggingface", "llama"]  # Optional: specify required features
+  features: ["airframe"]  # Optional: specify required features
 ```
 
 #### Environment Variables

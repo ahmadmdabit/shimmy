@@ -12,7 +12,7 @@ Write-Host "Shimmy Release Validation" -ForegroundColor Cyan
 
 # 1. CRITICAL COMPILATION TESTS
 Info "Testing core compilation..."
-cargo build --release --no-default-features --features huggingface
+cargo build --release --no-default-features --features fast
 if ($LASTEXITCODE -eq 0) { Pass "Core build succeeded" } else { Fail "Core build failed" }
 
 Info "Testing CUDA compilation (3min timeout)..."

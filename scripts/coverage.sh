@@ -31,13 +31,13 @@ cargo tarpaulin \
 echo ""
 echo "📋 Coverage with individual feature sets..."
 
-echo "  🤖 HuggingFace features only..."
+echo "  🤖 CPU-only (fast) features..."
 cargo tarpaulin \
-    --features huggingface \
+    --features fast \
     --out xml \
     --output-dir coverage \
     --timeout 300 \
-    --target-dir target-huggingface > coverage/huggingface-coverage.log 2>&1
+    --target-dir target-fast > coverage/fast-coverage.log 2>&1
 
 echo "  🦙 Llama features only..."
 cargo tarpaulin \

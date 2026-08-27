@@ -114,7 +114,7 @@ Every feature must comply with Shimmy's architectural principles:
 ### **Quality Gates**
 Before any feature is merged:
 - [ ] Constitutional compliance verified
-- [ ] All tests pass: `cargo test --features airframe,huggingface`
+- [ ] All tests pass: `cargo test --features airframe`
 - [ ] Integration tests pass
 - [ ] Startup time < 2 seconds
 - [ ] Binary size < 20MB
@@ -159,7 +159,7 @@ shimmy generate --name "model" --prompt "test" --max-tokens 50 || {
 FROM rust:1.89 as builder
 COPY . /app
 WORKDIR /app
-RUN cargo build --release --features huggingface
+RUN cargo build --release --features airframe
 
 FROM debian:bookworm-slim
 COPY --from=builder /app/target/release/shimmy /usr/local/bin/

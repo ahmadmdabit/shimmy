@@ -13,7 +13,7 @@ This guide covers the breaking changes and new defaults introduced in Shimmy v2.
 | Model configuration | `--model-path` or hardcoded path | `SHIMMY_BASE_GGUF` env var or `--model-path` |
 | `--gpu-backend cuda/vulkan/opencl` | Worked | Ignored (Airframe selects adapter via wgpu) |
 | MoE models | Supported (default path) | Requires `--legacy` flag |
-| `cargo install shimmy` | Broken (`publish = false`) | Works (installs huggingface engine) |
+| `cargo install shimmy` | Broken (`publish = false`) | Works (installs default engine — airframe, no GPU) |
 | Binary distribution | Pre-built binaries | Pre-built binaries (Airframe engine included) |
 
 ---
@@ -150,7 +150,7 @@ Download the latest binary for your platform from [GitHub Releases](https://gith
 cargo install shimmy
 ```
 
-> **Note**: `cargo install shimmy` installs the huggingface engine variant (no GPU). For the Airframe GPU engine, use the GitHub Releases binary.
+> **Note**: `cargo install shimmy` installs the default engine variant (no GPU). For the Airframe GPU engine, use the GitHub Releases binary.
 
 ---
 

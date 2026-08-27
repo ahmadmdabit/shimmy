@@ -56,13 +56,13 @@ The following user-reported issues did **not** carry forward as dedicated tests 
 
 ```bash
 # Full suite (everything)
-cargo test --features airframe,huggingface
+cargo test --features airframe
 
 # Core unit tests only
-cargo test --test core --features airframe,huggingface
+cargo test --test core --features airframe
 
 # HTTP handler tests only
-cargo test --test handlers --features airframe,huggingface
+cargo test --test handlers --features airframe
 
 # Template compilation check only
 cargo test --test compile_checks

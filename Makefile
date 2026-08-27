@@ -19,19 +19,17 @@ help:
 test:
 	@echo "🧪 Running Shimmy Test Suite"
 	@echo "📋 Running PPT Contract Tests..."
-	cargo test --lib --features llama ppt -- --test-threads=1 --nocapture
+	cargo test --lib --features airframe ppt -- --test-threads=1 --nocapture
 	@echo "📋 Running Property Tests..."
-	cargo test property_tests --no-default-features --features huggingface -- --nocapture
-	@echo "📋 Running Unit Tests (HuggingFace)..."
-	cargo test --lib --no-default-features --features huggingface --verbose
+	cargo test property_tests --no-default-features --features fast -- --nocapture
 	@echo "📋 Running Unit Tests (All Features)..."
 	cargo test --lib --all-features --verbose
 	@echo "✅ All tests passed locally!"
 
-# Quick tests for development
+# Quick tests for development (CPU-only, no GPU required)
 test-quick:
 	@echo "🚀 Running quick tests..."
-	cargo test --lib --features huggingface
+	cargo test --lib --features fast
 
 # Build commands
 build:

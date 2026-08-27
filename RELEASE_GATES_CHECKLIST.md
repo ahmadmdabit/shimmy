@@ -14,15 +14,15 @@ Every gate must pass or the entire release stops.
 
 | Gate | Name | Covers |
 |------|------|--------|
-| 1/7 | Core Build | `cargo build --features airframe,huggingface` — GPU engine via `[patch.crates-io]` |
+| 1/7 | Core Build | `cargo build --features airframe` — GPU engine via crates.io airframe |
 | ~~2~~| ~~CUDA Timeout~~ | **Removed v2.0** — Airframe uses wgpu; no CUDA dependency |
 | 3/7 | Template Packaging | Docker templates included in crates.io package (Issue #60 regression) |
 | 4/7 | Binary Size | Constitutional 20 MB limit on `shimmy` binary |
-| 5/7 | Test Suite | `cargo test --lib --no-default-features --features huggingface` |
+| 5/7 | Test Suite | `cargo test --lib --no-default-features --features fast` |
 | 5.1/7 | Airframe Compile Check | `cargo check --features airframe` — integration builds without errors |
-| 5.5/7 | Regression Tests | `cargo test --test core --test handlers --test compile_checks` |
-| 6/7 | Documentation | `cargo doc --no-deps --features huggingface` |
-| 7/7 | crates.io Dry-Run | `cargo publish --dry-run --features huggingface` validates crates.io package |
+| 5.5/7 | Regression Tests | `cargo test --test core --test handlers --test compile_checks --features airframe` |
+| 6/7 | Documentation | `cargo doc --no-deps --features airframe` |
+| 7/7 | crates.io Dry-Run | `cargo publish --dry-run` (default features = airframe) validates crates.io package |
 
 ---
 
@@ -61,16 +61,16 @@ The following files were consumed into the consolidated suite above:
 
 ```bash
 # Gate 5 — Core lib tests
-cargo test --lib --no-default-features --features huggingface -- --test-threads=1
+cargo test --lib --no-default-features --features fast -- --test-threads=1
 
 # Gate 5.1 — Airframe compile check
 cargo check --features airframe
 
 # Gate 5.5 — Regression tests
-cargo test --test core --test handlers --test compile_checks --features airframe,huggingface
+cargo test --test core --test handlers --test compile_checks --features airframe
 
 # Full regression pass
-cargo test --features airframe,huggingface
+cargo test --features airframe
 ```
 
 ---
@@ -79,9 +79,9 @@ cargo test --features airframe,huggingface
 
 ### Code Quality
 - [ ] `cargo fmt -- --check`
-- [ ] `cargo clippy --no-default-features --features huggingface` (no warnings)
+- [ ] `cargo clippy --all-features -- -D warnings` (no warnings)
 - [ ] `cargo deny check` (license check)
-- [ ] No compilation warnings on `--features airframe,huggingface`
+- [ ] No compilation warnings on `--features airframe`
 
 ### Documentation
 - [ ] `CHANGELOG.md` updated with release version entry
@@ -102,14 +102,14 @@ cargo test --features airframe,huggingface
 ## Feature Flag Reference
 
 | Feature | Purpose | crates.io safe |
-|---------|---------|----------------|
-| `huggingface` | Model downloading, tokenizer — **default** | ✅ Yes |
-| `airframe` | Airframe GPU engine via `[patch.crates-io]` | ❌ No (path dep) |
-| `full` | `huggingface + airframe` convenience alias | ❌ No |
-| `apple` | Apple Silicon convenience alias | platform-only |
+||---------|---------|----------------|
+|| `airframe` | Airframe GPU engine (default) | ✅ Yes (crates.io) |
+|| `fast` | CPU-only build — CI-safe, no GPU hardware | ✅ Yes |
+|| `coverage` | Coverage instrumentation | ✅ Yes |
+|| `llama` | Deprecated stub (empty) | ✅ Yes |
 
-**crates.io publish** uses `--no-default-features --features huggingface`.  
-**GitHub Release binaries** use `--features airframe,huggingface` (built in CI matrix).
+**crates.io publish** uses default features (`airframe`).  
+**GitHub Release binaries** use `--features airframe` (built in CI matrix).
 
 ---
 

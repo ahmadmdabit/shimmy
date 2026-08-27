@@ -29,7 +29,7 @@ Requires the airframe submodule (initialize with `--recurse-submodules`):
 ```bash
 git clone https://github.com/Michael-A-Kuykendall/shimmy --recurse-submodules
 cd shimmy
-cargo build --release --features airframe,huggingface
+cargo build --release --features airframe
 ```
 
 ## Extended Context

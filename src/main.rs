@@ -533,7 +533,7 @@ async fn main() -> anyhow::Result<()> {
 
             #[cfg(not(feature = "airframe"))]
             {
-                println!("⚡ Airframe Engine: Disabled (this build uses the huggingface engine)");
+                println!("⚡ Airframe Engine: Disabled (this build is CPU-only, no GPU engine)");
                 println!(
                     "   For GPU acceleration, download a release binary from GitHub Releases."
                 );
